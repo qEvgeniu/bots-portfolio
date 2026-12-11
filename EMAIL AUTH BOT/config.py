@@ -1,0 +1,16 @@
+TOKEN = 'токен бота дс'
+
+VERIFICATION_ROLE = 'Верифирован'
+ADMIN_ROLE = 'staff+'
+
+
+BOT_NAME = 'EMAIL AUTH BOT'
+BOT_VERSION = '1.0.0'
+
+EMAIL_ENABLED = True
+EMAIL_ADDRESS = ''
+EMAIL_PASSWORD = ''
+SMTP_SERVER = ''
+SMTP_PORT = 
+
+DATABASE_NAME = 'auth.db'
