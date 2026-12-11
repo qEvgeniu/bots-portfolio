@@ -1,4 +1,3 @@
-# cogs/voice.py
 from __future__ import annotations
 
 import logging
@@ -14,9 +13,8 @@ from utils.embeds import ok, error
 log = logging.getLogger("bot.voice")
 
 
-# Войсы, в которых сейчас активна блокировка
 LOCKED_VOICE_CHANNELS: set[int] = set()
-# Кого именно замьютил бот — чтобы потом корректно снять
+
 MUTED_BY_BOT: set[int] = set()
 
 
@@ -24,7 +22,7 @@ class Voice(commands.Cog):
     def __init__(self, bot: commands.Bot):
         self.bot = bot
 
-    # ---------- /voicelock ----------
+
     @app_commands.command(
         name="voicelock",
         description="Заблокировать микрофон всем в войсе, кроме руководства",
@@ -104,7 +102,6 @@ class Voice(commands.Cog):
             target.name, target.id, muted, skipped_staff, errors, interaction.user,
         )
 
-    # ---------- /voiceunlock ----------
     @app_commands.command(
         name="voiceunlock",
         description="Разблокировать войс и снять мут с тех, кого мьютил бот",
@@ -130,7 +127,6 @@ class Voice(commands.Cog):
             if isinstance(member, discord.Member) and member.voice and member.voice.channel:
                 target = member.voice.channel
 
-        # без параметра и не в войсе — снимаем все блокировки
         if target is None:
             if not LOCKED_VOICE_CHANNELS:
                 await interaction.response.send_message(
@@ -188,7 +184,6 @@ class Voice(commands.Cog):
             target.name, target.id, unmuted, errors, interaction.user,
         )
 
-    # ---------- Автомьют при входе ----------
     @commands.Cog.listener()
     async def on_voice_state_update(
         self,
@@ -199,7 +194,6 @@ class Voice(commands.Cog):
         if member.bot:
             return
 
-        # зашёл в залоченный канал
         if (
             after.channel is not None
             and after.channel.id in LOCKED_VOICE_CHANNELS
@@ -225,7 +219,6 @@ class Voice(commands.Cog):
                 MUTED_BY_BOT.add(member.id)
             return
 
-        # вышел из залоченного канала → снимаем мут, если его ставили мы
         if (
             before.channel is not None
             and before.channel.id in LOCKED_VOICE_CHANNELS
