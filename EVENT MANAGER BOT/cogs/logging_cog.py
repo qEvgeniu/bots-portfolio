@@ -1,4 +1,3 @@
-# cogs/logging_cog.py
 from __future__ import annotations
 
 import logging
@@ -35,7 +34,6 @@ class LoggingCog(commands.Cog):
         except discord.HTTPException as e:
             log.error("Не удалось отправить лог в канал: %s", e)
 
-    # ---------- Slash-команды ----------
     @commands.Cog.listener()
     async def on_app_command_completion(
         self,
@@ -70,7 +68,6 @@ class LoggingCog(commands.Cog):
             color=config.COLOR_ERR,
         )
 
-    # ---------- Роли ----------
     @commands.Cog.listener()
     async def on_member_update(self, before: discord.Member, after: discord.Member) -> None:
         added = [r for r in after.roles if r not in before.roles]
@@ -96,7 +93,6 @@ class LoggingCog(commands.Cog):
                  [r.name for r in removed_our])
         await self._send_log("🎭 Изменение ролей", "\n".join(lines))
 
-    # ---------- Участники ----------
     @commands.Cog.listener()
     async def on_member_join(self, member: discord.Member) -> None:
         log.info("Участник зашёл: %s(%s)", member, member.id)
@@ -112,21 +108,6 @@ class LoggingCog(commands.Cog):
             "📤 Участник вышел / кикнут",
             f"**Участник:** {member} (`{member.id}`)",
         )
-
-#    # ---------- Кнопки ----------
-#    @commands.Cog.listener()
-#    async def on_interaction(self, interaction: discord.Interaction) -> None:
-#        if interaction.type is discord.InteractionType.component:
-#            cid = interaction.data.get("custom_id") if interaction.data else "?"
-#            log.info("Кнопка: custom_id=%s | %s(%s)",
-#                     cid, interaction.user, interaction.user.id)
-#            if cid and (cid.startswith("auth:") or cid.startswith("publish:")):
-#                await self._send_log(
-#                    "🖱️ Нажатие кнопки",
-#                    f"**custom_id:** `{cid}`\n"
-#                    f"**Пользователь:** {interaction.user.mention} (`{interaction.user.id}`)",
-#                )
-
 
 async def setup(bot: commands.Bot) -> None:
     await bot.add_cog(LoggingCog(bot))
