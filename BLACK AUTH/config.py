@@ -4,7 +4,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 class Config:
-    BOT_TOKEN = os.getenv('BOT_TOKEN')
+    BOT_TOKEN = os.getenv('BOT_TOKEN',0)
     
     VERIFICATION_EMBED = {
         "title": "Получение доступа",
