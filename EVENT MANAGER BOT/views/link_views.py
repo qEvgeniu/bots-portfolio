@@ -1,4 +1,3 @@
-# views/link_views.py
 from __future__ import annotations
 
 import discord
@@ -6,20 +5,18 @@ import discord
 from content import links as links_content
 from utils.embeds import base_embed, ok, error
 
-# Сколько пунктов помещается на одну страницу
 PAGE_SIZE = 25
 
 
 class LinkSelect(discord.ui.Select):
     def __init__(self, offset: int):
-        # Берем сервера для текущей страницы
         page_servers = links_content.SERVERS[offset : offset + PAGE_SIZE]
         
         options = [
             discord.SelectOption(
-                label=srv["label"][:100],  # Discord ограничивает длину label до 100
+                label=srv["label"][:100],
                 description=srv.get("description", "")[:100],
-                value=str(i + offset),     # сохраняем глобальный индекс сервера
+                value=str(i + offset),
             )
             for i, srv in enumerate(page_servers)
         ]
@@ -29,15 +26,13 @@ class LinkSelect(discord.ui.Select):
             min_values=1,
             max_values=1,
             options=options,
-            custom_id=f"links:select:{offset}", # уникальный ID для страницы
+            custom_id=f"links:select:{offset}",
         )
 
     async def callback(self, interaction: discord.Interaction):
-        # Получаем индекс выбранного сервера
         index = int(self.values[0])
         server = links_content.SERVERS[index]
 
-        # Отправляем эфемерное сообщение со ссылкой
         embed = ok(
             description=(
                 f"Сервер: **{server['label']}**\n"
@@ -53,13 +48,11 @@ class LinkPaginatedView(discord.ui.View):
         super().__init__(timeout=120)
         self.offset = offset
 
-        # Добавляем выпадающий список
         self.add_item(LinkSelect(offset))
 
         total_pages = (len(links_content.SERVERS) - 1) // PAGE_SIZE + 1
         current_page = (offset // PAGE_SIZE) + 1
 
-        # Кнопка Назад (активна, если не первая страница)
         btn_prev = discord.ui.Button(
             label="Назад",
             emoji="⬅️",
@@ -69,7 +62,6 @@ class LinkPaginatedView(discord.ui.View):
         btn_prev.callback = self.prev_callback
         self.add_item(btn_prev)
 
-        # Кнопка Вперед (активна, если не последняя страница)
         btn_next = discord.ui.Button(
             label="Вперед",
             emoji="➡️",
@@ -96,7 +88,7 @@ class LinkPaginatedView(discord.ui.View):
         embed = base_embed(
             title="Выберите сервер, на который хотите получить ссылку",
             description=f"Используйте кнопки, чтобы переключаться между страницами.\nСтраница: **{current_page}/{total_pages}**",
-            color=0x2B2D31 # Темный цвет как на скрине
+            color=0x2B2D31
         )
         
         await interaction.response.edit_message(embed=embed, view=new_view)
