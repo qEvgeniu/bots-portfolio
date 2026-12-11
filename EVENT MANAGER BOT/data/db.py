@@ -1,4 +1,3 @@
-# data/db.py
 from __future__ import annotations
 
 from pathlib import Path
@@ -30,7 +29,7 @@ async def init_db() -> None:
         await db.commit()
 
 
-# ---------- Авторизация ----------
+
 async def get_user_department(user_id: int) -> str | None:
     async with aiosqlite.connect(DB_PATH) as db:
         async with db.execute(
@@ -54,7 +53,6 @@ async def set_user_department(user_id: int, department: str) -> bool:
             return False
 
 
-# ---------- Ответы ----------
 async def save_answer(user_id: int, task_number: int, option_index: int) -> bool:
     """True — сохранили. False — уже отвечал на это задание."""
     async with aiosqlite.connect(DB_PATH) as db:
@@ -85,7 +83,6 @@ async def clear_answers_for_task(task_number: int) -> None:
         await db.commit()
 
 
-# ---------- Полный сброс (для отладки) ----------
 async def reset_all() -> None:
     async with aiosqlite.connect(DB_PATH) as db:
         await db.execute("DELETE FROM answers")
