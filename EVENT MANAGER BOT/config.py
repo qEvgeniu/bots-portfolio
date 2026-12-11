@@ -1,4 +1,3 @@
-# config.py
 from __future__ import annotations
 
 import os
@@ -6,7 +5,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-# --- Токен ---
+
 TOKEN = os.getenv("DISCORD_TOKEN")
 if not TOKEN:
     raise RuntimeError(
@@ -14,18 +13,16 @@ if not TOKEN:
         "DISCORD_TOKEN=твой_токен"
     )
 
-# --- Сервер ---
-GUILD_ID = 1552027107884933170
 
-# --- Каналы ---
-AUTH_CHANNEL_ID = 1552054472476463165
-RULES_CHANNEL_ID = 1552038676031217665
-TASKS_CHANNEL_ID = 1552054630781948024
-STAFF_CHANNEL_ID = 1552054725833134162
-LOG_CHANNEL_ID = 1552060646932357120
+GUILD_ID = 
+AUTH_CHANNEL_ID = 
+RULES_CHANNEL_ID = 
+TASKS_CHANNEL_ID = 
+STAFF_CHANNEL_ID = 
+LOG_CHANNEL_ID = 
 
-# --- Роли руководства ---
-STAFF_ROLE_IDS = 1552033610641707048, 1552033765923225731
+
+STAFF_ROLE_IDS =
 
 
 def _parse_ids(raw) -> set[int]:
@@ -42,18 +39,18 @@ def _parse_ids(raw) -> set[int]:
 
 STAFF_ROLE_IDS: set[int] = _parse_ids(STAFF_ROLE_IDS)
 
-# --- Отделы ---
+
 DEPARTMENTS = {
-    "moderator": {"id": 1552034871218802858, "label": "Модератор (Discord)",     "emoji": "🛡️"},
-    "admin":     {"id": 1552035013959360532, "label": "Администратор",            "emoji": "👑"},
-    "tester":    {"id": 1552035207333543946, "label": "Тестировщик",              "emoji": "🧪"},
-    "tech":      {"id": 1552035366758776912, "label": "Технический специалист",   "emoji": "🔧"},
+    "moderator": {"id": 123456789, "label": "Модератор (Discord)",     "emoji": "🛡️"},
+    "admin":     {"id": 123456789, "label": "Администратор",            "emoji": "👑"},
+    "tester":    {"id": 123456789, "label": "Тестировщик",              "emoji": "🧪"},
+    "tech":      {"id": 123456789, "label": "Технический специалист",   "emoji": "🔧"},
 }
 
-# --- Время на ответ (сек) ---
+
 ANSWER_TIMEOUT = 60
 
-# --- Цвета эмбедов ---
+
 COLOR_MAIN = 0xC0392B
 COLOR_OK = 0x2ECC71
 COLOR_ERR = 0xE74C3C
