@@ -1,4 +1,3 @@
-# utils/logger.py
 from __future__ import annotations
 
 import logging
@@ -20,6 +19,5 @@ def setup_logging(level: int = logging.INFO) -> None:
     ))
     root.addHandler(handler)
 
-    # Приглушаем спам discord.py
     for noisy in ("discord.gateway", "discord.client", "discord.http", "discord.state"):
         logging.getLogger(noisy).setLevel(logging.WARNING)
