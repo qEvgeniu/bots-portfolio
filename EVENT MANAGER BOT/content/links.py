@@ -1,5 +1,3 @@
-# content/links.py
-
 LINKS_TITLE = "🌐 Наши сервера Discord"
 LINKS_DESCRIPTION = (
     "Вы можете получить полный список Discord серверов проекта.\n"
@@ -8,8 +6,6 @@ LINKS_DESCRIPTION = (
 
 LINKS_BUTTON_TEXT = "Получить список"
 
-# Список серверов. Можно добавить сколько угодно,
-# кнопки "Вперед/Назад" будут переключать страницы автоматически.
 SERVERS = [
     {
         "label": "3 | BLUE",
