@@ -1,5 +1,3 @@
-# content/rules.py
-
 RULES_TITLE = "🎄 Правила новогоднего ивента «Новогодний переполох»"
 
 RULES_TEXT = (
