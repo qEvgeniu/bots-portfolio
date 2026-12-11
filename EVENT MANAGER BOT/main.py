@@ -1,4 +1,3 @@
-# main.py
 from __future__ import annotations
 
 import asyncio
@@ -22,7 +21,6 @@ class Bot(commands.Bot):
         intents = discord.Intents.default()
         intents.members = True
         intents.guilds = True
-        # intents.message_content = True
         super().__init__(command_prefix="!", intents=intents)
 
     async def setup_hook(self) -> None:
