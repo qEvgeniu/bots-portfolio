@@ -1,4 +1,3 @@
-# views/task_views.py
 from __future__ import annotations
 
 import asyncio
@@ -21,7 +20,6 @@ from utils.embeds import (
 log = logging.getLogger("bot.tasks")
 
 
-# ------- Состояние активных заданий -------
 class TaskState:
     def __init__(self, number: int, message: discord.Message, correct_index: int):
         self.number = number
@@ -34,7 +32,6 @@ class TaskState:
 ACTIVE_TASKS: dict[int, TaskState] = {}
 
 
-# ------- Кнопка варианта (работает для КАЖДОГО участника) -------
 class AnswerButton(discord.ui.Button):
     def __init__(self, task_number: int, option_index: int, label: str):
         super().__init__(
@@ -54,7 +51,6 @@ class AnswerButton(discord.ui.Button):
             )
             return
 
-        # Сохраняем ответ в БД. Повторный клик этим же юзером → False
         saved = await db.save_answer(
             interaction.user.id, self.task_number, self.option_index
         )
@@ -72,7 +68,6 @@ class AnswerButton(discord.ui.Button):
             self.task_number, interaction.user, interaction.user.id, self.option_index,
         )
 
-        # Никаких подсказок про правильность — узнают после публикации
         await interaction.response.send_message(
             embed=ok(
                 f"Ответ на задание №{self.task_number} принят!\n"
@@ -82,7 +77,6 @@ class AnswerButton(discord.ui.Button):
             ),
             ephemeral=True,
         )
-        # ⚠️ Ничего НЕ лочим. Ждём остальных.
 
 
 class AnswerView(discord.ui.View):
@@ -92,7 +86,6 @@ class AnswerView(discord.ui.View):
             self.add_item(AnswerButton(task_number, i, opt))
 
 
-# ------- Кнопка «Опубликовать ответ» в staff-канале -------
 class PublishButton(discord.ui.Button):
     def __init__(self, task_number: int, task_data: dict, source_message: discord.Message):
         super().__init__(
@@ -126,7 +119,6 @@ class PublishButton(discord.ui.Button):
 
         await interaction.response.defer(ephemeral=True)
 
-        # 1. Редактируем исходное сообщение в #tasks
         correct_index = self.task_data["correct"]
         correct_answer = self.task_data["options"][correct_index]
         new_embed = task_answer_embed(
@@ -137,14 +129,12 @@ class PublishButton(discord.ui.Button):
         except discord.HTTPException as e:
             log.warning("Не удалось отредактировать сообщение задания: %s", e)
 
-        # 2. Лочим кнопку публикации
         self.disabled = True
         try:
             await interaction.message.edit(view=self.view)
         except discord.HTTPException:
             pass
 
-        # 3. Рассылаем результаты в ЛС
         answers = await db.get_answers_for_task(self.task_number)
         sent = 0
         failed = 0
@@ -168,7 +158,6 @@ class PublishButton(discord.ui.Button):
                 failed += 1
                 log.warning("Не удалось отправить ЛС %s: %s", user_id, e)
 
-        # 4. Отчёт руководству
         await interaction.followup.send(
             embed=ok(
                 f"Ответ на задание №{self.task_number} опубликован.\n\n"
@@ -194,7 +183,6 @@ class PublishView(discord.ui.View):
         self.add_item(PublishButton(task_number, task_data, source_message))
 
 
-# ------- Отправка задания в staff-канал (сразу при публикации) -------
 async def notify_staff_new_task(
     bot: discord.Client,
     task_number: int,
@@ -223,7 +211,6 @@ async def notify_staff_new_task(
         log.error("Не удалось уведомить staff-канал: %s", e)
 
 
-# ------- Таймер -------
 async def start_task_timer(bot: discord.Client, task_number: int) -> None:
     await asyncio.sleep(config.ANSWER_TIMEOUT)
 
@@ -233,7 +220,6 @@ async def start_task_timer(bot: discord.Client, task_number: int) -> None:
 
     state.locked = True
 
-    # на случай, если discord.py по каким-то причинам не залочил кнопки
     try:
         new_view = discord.ui.View(timeout=None)
         for row in state.message.components:
