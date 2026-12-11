@@ -1,4 +1,4 @@
-#Bot Development Portfolio
+# Bot Development Portfolio
 
 Добро пожаловать в мое портфолио проектов! Здесь собраны мои работы по разработке ботов для Discord и Telegram на языке Python. 
 
