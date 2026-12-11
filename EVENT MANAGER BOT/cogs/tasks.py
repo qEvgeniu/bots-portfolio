@@ -1,4 +1,3 @@
-# cogs/tasks.py
 from __future__ import annotations
 
 import logging
@@ -51,10 +50,8 @@ class Tasks(commands.Cog):
 
         ACTIVE_TASKS[number] = TaskState(number, message, task["correct"])
 
-        # Таймер на автозакрытие
         self.bot.loop.create_task(start_task_timer(self.bot, number))
 
-        # Сразу отправляем черновик в staff-канал с кнопкой «Опубликовать ответ»
         await notify_staff_new_task(self.bot, number, task, message)
 
         await interaction.response.send_message(
