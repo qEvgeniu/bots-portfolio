@@ -1,4 +1,3 @@
-# cogs/links.py
 from __future__ import annotations
 
 import logging
@@ -26,8 +25,6 @@ class Links(commands.Cog):
     )
     @is_staff()
     async def setup_links(self, interaction: discord.Interaction):
-        # Меняем на ID канала, куда хочешь отправлять сообщение. 
-        # Если хочешь, чтобы бот отправлял туда, где ввели команду — используй interaction.channel
         channel = interaction.channel
         
         if not isinstance(channel, discord.TextChannel):
@@ -40,8 +37,6 @@ class Links(commands.Cog):
             title=links_content.LINKS_TITLE,
             description=links_content.LINKS_DESCRIPTION,
         )
-        # Добавляем картинку справа (если нужно как на скрине)
-        # embed.set_thumbnail(url="ССЫЛКА_НА_ТВОЮ_КАРТИНКУ")
 
         await channel.send(embed=embed, view=LinkMainView())
         
