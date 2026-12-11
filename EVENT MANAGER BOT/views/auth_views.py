@@ -1,4 +1,3 @@
-# views/auth_views.py
 from __future__ import annotations
 
 import logging
@@ -34,7 +33,6 @@ class DepartmentButton(discord.ui.Button):
             )
             return
 
-        # ---- 1. Проверка: уже авторизован в БД? ----
         existing = await db.get_user_department(member.id)
         if existing:
             label = config.DEPARTMENTS.get(existing, {}).get("label", existing)
@@ -47,7 +45,6 @@ class DepartmentButton(discord.ui.Button):
             )
             return
 
-        # ---- 2. Фолбэк: вдруг у человека уже есть роль отдела, а БД чистая ----
         dept_by_role = {d["id"]: k for k, d in config.DEPARTMENTS.items()}
         existing_role = next((r for r in member.roles if r.id in dept_by_role), None)
         if existing_role is not None:
@@ -63,7 +60,6 @@ class DepartmentButton(discord.ui.Button):
             )
             return
 
-        # ---- 3. Выдаём роль ----
         role = guild.get_role(dept["id"])
         if role is None:
             await interaction.response.send_message(
@@ -82,10 +78,8 @@ class DepartmentButton(discord.ui.Button):
             )
             return
 
-        # ---- 4. Фиксируем выбор в БД ----
         saved = await db.set_user_department(member.id, self.key)
         if not saved:
-            # гонка: параллельно кто-то уже сохранил
             await interaction.response.send_message(
                 embed=error(
                     "Не удалось сохранить отдел — возможно, ты уже авторизован. "
@@ -125,7 +119,6 @@ class AuthView(discord.ui.View):
         custom_id="auth:start",
     )
     async def auth(self, interaction: discord.Interaction, button: discord.ui.Button):
-        # Заранее покажем в эфемерке: если уже авторизован — предупредим сразу
         existing = await db.get_user_department(interaction.user.id)
         if existing:
             label = config.DEPARTMENTS.get(existing, {}).get("label", existing)
